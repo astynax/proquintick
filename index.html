@@ -28,18 +28,18 @@
         <div id="time"></div>
     </div>
     <script>
+        const consonants = "bdfghjklmnprstvz";
+        const vowels = "aiou";
+
+        function encode16(n) {
+            return consonants[(n >> 12) & 0x0F] +
+                   vowels[(n >> 10) & 0x03] +
+                   consonants[(n >> 6) & 0x0F] +
+                   vowels[(n >> 4) & 0x03] +
+                   consonants[n & 0x0F];
+        }
+
         function proquint(num) {
-            const consonants = "bdfghjklmnprstvz";
-            const vowels = "aiou";
-
-            function encode16(n) {
-                return consonants[(n >> 12) & 0x0F] +
-                       vowels[(n >> 10) & 0x03] +
-                       consonants[(n >> 6) & 0x0F] +
-                       vowels[(n >> 4) & 0x03] +
-                       consonants[n & 0x0F];
-            }
-
             return encode16((num >>> 16) & 0xFFFF) + "-" + encode16(num & 0xFFFF);
         }
 
