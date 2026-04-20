@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proquintick</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: monospace;
+            font-size: 32px;
+            text-align: center;
+        }
+        #display div {
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+    <div id="display">
+        <div id="date"></div>
+        <div id="time"></div>
+    </div>
+    <script>
+        function proquint(num) {
+            const consonants = "bdfghjklmnprstvz";
+            const vowels = "aiou";
+
+            function encode16(n) {
+                return consonants[(n >> 12) & 0x0F] +
+                       vowels[(n >> 10) & 0x03] +
+                       consonants[(n >> 6) & 0x0F] +
+                       vowels[(n >> 4) & 0x03] +
+                       consonants[n & 0x0F];
+            }
+
+            return encode16((num >>> 16) & 0xFFFF) + "-" + encode16(num & 0xFFFF);
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1;
+            const day = now.getDate();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+
+            const dateNum = (year << 16) + (month << 10) + day;
+            const timeNum = (((hours << 10) + minutes) << 16) + seconds;
+            
+            document.getElementById('date').textContent = proquint(dateNum);
+            document.getElementById('time').textContent = proquint(timeNum);
+        }
+        
+        // Update on load
+        updateClock();
+        // Update every second
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
